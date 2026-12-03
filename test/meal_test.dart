@@ -29,4 +29,20 @@ void main() {
     expect(meal.thumbnail, '');
     expect(meal.isPartial, isTrue);
   });
+
+  test('langkah memasak dipecah dan penanda nomor dibuang', () {
+    const withMarkers = MealModel(
+      id: '1',
+      name: 'Flan',
+      instructions: 'STEP 1\r\nPanaskan gula.\r\n\r\n2\r\nTuang susu.\r\nStep 3:\r\nDinginkan.',
+    );
+    expect(withMarkers.steps, ['Panaskan gula.', 'Tuang susu.', 'Dinginkan.']);
+
+    const paragraph = MealModel(
+      id: '2',
+      name: 'X',
+      instructions: 'Rebus air. Masukkan mie. Sajikan.',
+    );
+    expect(paragraph.steps, ['Rebus air.', 'Masukkan mie.', 'Sajikan.']);
+  });
 }

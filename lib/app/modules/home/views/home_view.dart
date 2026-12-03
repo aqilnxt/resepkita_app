@@ -52,9 +52,31 @@ class HomeView extends GetView<HomeController> {
         ],
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Mau masak apa hari ini?',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.2),
+                ),
+                const SizedBox(height: 4),
+                Obx(
+                  () => Text(
+                    controller.isLoading.value
+                        ? 'Menyiapkan resep...'
+                        : '${controller.visibleMeals.length} resep siap dicoba',
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
               controller: controller.searchController,
               onChanged: controller.onSearchChanged,

@@ -20,12 +20,16 @@ class FakeMealRepository implements MealRepository {
   Future<Result<List<MealModel>, String>> searchMeals(String keyword) async {
     searchedKeywords.add(keyword);
     if (!online) return const Failure('Gagal terhubung ke server.');
-    final data = [chicken, curry, flan]
-        .where((m) => m.name.toLowerCase().contains(keyword.toLowerCase()))
-        .toList();
-    if (keyword.isEmpty) cache
-      ..clear()
-      ..addAll(data);
+    final data = [
+      chicken,
+      curry,
+      flan,
+    ].where((m) => m.name.toLowerCase().contains(keyword.toLowerCase())).toList();
+    if (keyword.isEmpty) {
+      cache
+        ..clear()
+        ..addAll(data);
+    }
     return Success(data);
   }
 

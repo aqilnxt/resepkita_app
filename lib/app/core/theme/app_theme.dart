@@ -13,7 +13,7 @@ class AppTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       brightness: brightness,
-      primary: isDark ? const Color(0xFFFB923C) : AppColors.primary,
+      primary: isDark ? const Color(0xFFEA580C) : AppColors.primary,
       surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
     );
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
@@ -61,7 +61,7 @@ class AppTheme {
       // Chip terpilih memakai warna utama supaya jelas kategori mana yang aktif
       chipTheme: ChipThemeData(
         selectedColor: scheme.primary,
-        secondaryLabelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        secondaryLabelStyle: const TextStyle(color: Colors.white),
         side: BorderSide(color: border),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
