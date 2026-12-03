@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -41,6 +42,14 @@ class LoginController extends GetxController {
       await AuthService.to.login(emailController.text, passwordController.text);
       showSuccess('Berhasil Masuk', 'Selamat datang, ${AuthService.to.currentEmail.value}!');
       continueAfterAuth();
+    } on FirebaseAuthException catch (e) {
+      // Firebase sengaja tidak membedakan "email belum terdaftar" dan "sandi salah"
+      // (email enumeration protection), jadi tawarkan dua jalan sekaligus.
+      if (const {'invalid-credential', 'user-not-found', 'wrong-password'}.contains(e.code)) {
+        await _offerRegister();
+      } else {
+        showError('Gagal Masuk', AuthService.mapError(e));
+      }
     } catch (e) {
       showError('Gagal Masuk', AuthService.mapError(e));
     } finally {
@@ -49,6 +58,36 @@ class LoginController extends GetxController {
   }
 
   void openRegister() => Get.toNamed(Routes.REGISTER);
+
+  Future<void> _offerRegister() async {
+    final email = emailController.text.trim();
+    final wantsRegister = await Get.dialog<bool>(
+      AlertDialog(
+        icon: const Icon(Icons.person_search_rounded, size: 36),
+        title: const Text('Belum bisa masuk'),
+        content: Text(
+          'Email atau kata sandi tidak cocok. Kalau $email belum punya akun, '
+          'daftar sekarang dengan email ini.',
+          textAlign: TextAlign.center,
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(onPressed: () => Get.back(result: false), child: const Text('Cek Sandi')),
+          FilledButton(
+            onPressed: () => Get.back(result: true),
+            child: const Text('Daftar dengan Email Ini'),
+          ),
+        ],
+      ),
+    );
+    if (wantsRegister ?? false) {
+      // Isian dibawa ke Register supaya pengguna cukup mengetik konfirmasi sandi
+      Get.toNamed(
+        Routes.REGISTER,
+        arguments: {'email': email, 'password': passwordController.text},
+      );
+    }
+  }
 
   /// Kembali ke rute yang tadi dicegat AuthMiddleware, atau ke Home jika tidak ada.
   static void continueAfterAuth() {
