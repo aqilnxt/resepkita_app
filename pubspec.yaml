@@ -34,6 +34,17 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  get: ^4.7.3
+  dio: ^5.11.1
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
+  shared_preferences: ^2.5.6
+  shimmer: ^4.0.0
+  cached_network_image: ^4.1.1
+  intl: ^0.20.3
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -45,6 +56,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  hive_ce_generator: ^1.12.1
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
