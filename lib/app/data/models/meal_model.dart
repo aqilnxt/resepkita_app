@@ -1,13 +1,27 @@
+import 'package:hive_ce/hive.dart';
+
+part 'meal_model.g.dart';
+
 /// Satu resep dari TheMealDB. Semua field dibaca defensif karena API sering
 /// mengirim null atau string kosong (terutama dari endpoint filter.php).
+// Bonus B: disimpan di Hive CE sebagai cache katalog untuk mode offline
+@HiveType(typeId: 0)
 class MealModel {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String name;
+  @HiveField(2)
   final String category;
+  @HiveField(3)
   final String area;
+  @HiveField(4)
   final String thumbnail;
+  @HiveField(5)
   final String instructions;
+  @HiveField(6)
   final List<String> ingredients; // sudah digabung dengan takarannya, misal "200 g Chicken"
+  @HiveField(7)
   final String youtubeUrl;
 
   const MealModel({

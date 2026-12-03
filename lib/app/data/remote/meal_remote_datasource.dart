@@ -19,6 +19,24 @@ class MealRemoteDataSource {
     return meals.isEmpty ? null : meals.first;
   }
 
+  /// Bonus A: daftar nama kategori, misal Beef, Chicken, Dessert.
+  Future<List<String>> getCategories() async {
+    final response = await _client.get('/categories.php');
+    final list = response.data is Map ? response.data['categories'] : null;
+    if (list is! List) return [];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map((e) => (e['strCategory'] as String?)?.trim() ?? '')
+        .where((e) => e.isNotEmpty)
+        .toList();
+  }
+
+  /// Hasilnya parsial (hanya id, nama, gambar), detail diambil saat kartu dibuka.
+  Future<List<MealModel>> filterByCategory(String category) async {
+    final response = await _client.get('/filter.php', queryParameters: {'c': category});
+    return _parseMeals(response.data);
+  }
+
   // API mengirim {"meals": null} saat hasil kosong, bukan list kosong
   List<MealModel> _parseMeals(dynamic data) {
     final list = data is Map ? data['meals'] : null;
