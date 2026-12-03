@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'app/core/network/dio_client.dart';
+import 'app/core/services/auth_service.dart';
 import 'app/core/theme/app_theme.dart';
 import 'app/routes/app_pages.dart';
 import 'firebase_options.dart';
@@ -13,6 +14,7 @@ Future<void> main() async {
 
   // Satu DioClient dipakai bersama oleh seluruh RemoteDataSource
   Get.put(DioClient(), permanent: true);
+  Get.put(AuthService().init(), permanent: true);
 
   runApp(
     GetMaterialApp(
