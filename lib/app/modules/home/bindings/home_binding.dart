@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import 'package:resepkita_app/app/data/remote/meal_remote_datasource.dart';
 import 'package:resepkita_app/app/data/repository/meal_repository.dart';
+
 import '../controllers/home_controller.dart';
 
 class HomeBinding extends Bindings {

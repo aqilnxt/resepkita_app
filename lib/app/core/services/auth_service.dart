@@ -16,9 +16,8 @@ class AuthService extends GetxService {
   final currentEmail = ''.obs;
   final currentUid = ''.obs;
 
-  // Rute + argumen yang dicegat AuthMiddleware, dibuka lagi setelah login
+  // Rute yang dicegat AuthMiddleware (termasuk query, misal /saved?mealId=1), dibuka lagi setelah login
   String? redirectRoute;
-  Object? redirectArguments;
 
   AuthService init() {
     _applyUser(_auth.currentUser);
@@ -52,20 +51,21 @@ class AuthService extends GetxService {
     await _auth.signOut();
     _applyUser(null);
     redirectRoute = null;
-    redirectArguments = null;
   }
 
-  /// Mengambil (lalu menghapus) tujuan yang tertunda karena dicegat AuthMiddleware.
-  (String, Object?)? takeRedirect() {
+  /// Mengambil (lalu menghapus) rute yang tertunda karena dicegat AuthMiddleware.
+  String? takeRedirect() {
     final route = redirectRoute;
-    final args = redirectArguments;
     redirectRoute = null;
-    redirectArguments = null;
-    return route == null ? null : (route, args);
+    return route;
   }
 
   /// Menerjemahkan kode error Firebase Auth ke pesan Bahasa Indonesia.
   static String mapError(Object error) {
+    // Muncul saat Authentication belum diaktifkan sama sekali di Firebase Console
+    if (error.toString().contains('CONFIGURATION_NOT_FOUND')) {
+      return 'Login Email/Password belum diaktifkan di Firebase Console.';
+    }
     if (error is! FirebaseAuthException) {
       return 'Terjadi kesalahan tak terduga. Silakan coba lagi.';
     }
@@ -73,8 +73,9 @@ class AuthService extends GetxService {
       'email-already-in-use' => 'Email ini sudah terdaftar. Silakan masuk.',
       'invalid-email' => 'Format email tidak valid.',
       'weak-password' => 'Kata sandi terlalu lemah, gunakan minimal 6 karakter.',
-      'user-not-found' || 'wrong-password' || 'invalid-credential' =>
-        'Email atau kata sandi salah.',
+      'user-not-found' ||
+      'wrong-password' ||
+      'invalid-credential' => 'Email atau kata sandi salah.',
       'user-disabled' => 'Akun ini telah dinonaktifkan.',
       'too-many-requests' => 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.',
       'network-request-failed' => 'Tidak ada koneksi internet. Periksa jaringanmu.',

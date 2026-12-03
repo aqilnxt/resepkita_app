@@ -63,6 +63,6 @@ class LoginController extends GetxController {
           route.isFirst ||
           (route.settings.name != Routes.LOGIN && route.settings.name != Routes.REGISTER),
     );
-    Get.toNamed(redirect.$1, arguments: redirect.$2);
+    Get.toNamed(redirect);
   }
 }
