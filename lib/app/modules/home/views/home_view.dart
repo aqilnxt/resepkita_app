@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:resepkita_app/app/core/services/auth_service.dart';
 import 'package:resepkita_app/app/routes/app_pages.dart';
+
 import '../controllers/home_controller.dart';
 import 'widgets/meal_card.dart';
 import 'widgets/meal_grid_shimmer.dart';
@@ -16,6 +17,11 @@ class HomeView extends GetView<HomeController> {
       appBar: AppBar(
         title: const Text('ResepKita'),
         actions: [
+          IconButton(
+            tooltip: 'Rencana Masak',
+            icon: const Icon(Icons.bookmarks_outlined),
+            onPressed: controller.openSaved,
+          ),
           Obx(
             () => IconButton(
               tooltip: AuthService.to.isLoggedIn.value
@@ -26,7 +32,9 @@ class HomeView extends GetView<HomeController> {
                     ? Icons.account_circle_rounded
                     : Icons.person_outline_rounded,
               ),
-              onPressed: AuthService.to.isLoggedIn.value ? null : () => Get.toNamed(Routes.LOGIN),
+              onPressed: AuthService.to.isLoggedIn.value
+                  ? controller.openSaved
+                  : () => Get.toNamed(Routes.LOGIN),
             ),
           ),
           const SizedBox(width: 4),
@@ -90,7 +98,10 @@ class HomeView extends GetView<HomeController> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         itemCount: controller.meals.length,
         gridDelegate: mealGridDelegate,
-        itemBuilder: (context, index) => MealCard(meal: controller.meals[index]),
+        itemBuilder: (context, index) {
+          final meal = controller.meals[index];
+          return MealCard(meal: meal, onTap: () => controller.openDetail(meal));
+        },
       ),
     );
   }

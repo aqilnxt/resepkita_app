@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:resepkita_app/app/core/network/result.dart';
 import 'package:resepkita_app/app/data/models/meal_model.dart';
 import 'package:resepkita_app/app/data/repository/meal_repository.dart';
+import 'package:resepkita_app/app/routes/app_pages.dart';
 
 class HomeController extends GetxController {
   HomeController(this._repository);
@@ -55,6 +56,10 @@ class HomeController extends GetxController {
     searchInput.value = '';
     keyword.value = '';
   }
+
+  void openDetail(MealModel meal) => Get.toNamed(Routes.DETAIL, arguments: meal);
+
+  void openSaved() => Get.toNamed(Routes.SAVED);
 
   @override
   void onClose() {

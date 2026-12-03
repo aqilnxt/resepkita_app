@@ -21,13 +21,16 @@ class MealCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: CachedNetworkImage(
-                imageUrl: meal.thumbnail,
-                fit: BoxFit.cover,
-                placeholder: (context, url) => ColoredBox(color: scheme.surfaceContainerHighest),
-                errorWidget: (context, url, error) => ColoredBox(
-                  color: scheme.surfaceContainerHighest,
-                  child: Icon(Icons.no_photography_outlined, color: scheme.onSurfaceVariant),
+              child: Hero(
+                tag: 'meal-${meal.id}',
+                child: CachedNetworkImage(
+                  imageUrl: meal.thumbnail,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => ColoredBox(color: scheme.surfaceContainerHighest),
+                  errorWidget: (context, url, error) => ColoredBox(
+                    color: scheme.surfaceContainerHighest,
+                    child: Icon(Icons.no_photography_outlined, color: scheme.onSurfaceVariant),
+                  ),
                 ),
               ),
             ),
