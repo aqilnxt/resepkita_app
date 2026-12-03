@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Setiap pengguna hanya boleh membaca dan mengubah catatan miliknya sendiri
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /saved_recipes/{docId} {
+      allow read, update, delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}
