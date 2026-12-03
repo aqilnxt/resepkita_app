@@ -1,17 +1,22 @@
-# resepkita_app
+# ResepKita
 
-A new Flutter project.
+Aplikasi katalog resep masakan dunia. Kamu bisa mencari resep, membaca bahan dan langkah memasaknya, lalu menyimpannya ke daftar **Rencana Masak** di akunmu beserta catatan pribadi.
 
-## Getting Started
+Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
 
-This project is a starting point for a Flutter application.
+## Wireframe
 
-A few resources to get you started if this is your first Flutter project:
+Rancangan 5 layar beserta alur navigasinya ada di [docs/wireframe](docs/wireframe/).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+![Wireframe ResepKita](docs/wireframe/wireframe-resepkita.png)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Sumber data
+
+[TheMealDB API](https://www.themealdb.com/api.php), gratis dan tanpa API key.
+
+| Kebutuhan | Endpoint |
+|---|---|
+| Daftar & cari resep | `GET /search.php?s={kata}` |
+| Detail resep | `GET /lookup.php?i={id}` |
+| Daftar kategori | `GET /categories.php` |
+| Resep per kategori | `GET /filter.php?c={kategori}` |
