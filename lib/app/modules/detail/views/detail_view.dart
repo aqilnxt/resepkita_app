@@ -75,24 +75,41 @@ class DetailView extends GetView<DetailController> {
                       onRetry: controller.loadDetail,
                     )
                   else ...[
-                    _SectionTitle('Bahan-bahan (${meal.ingredients.length})'),
-                    for (final item in meal.ingredients)
+                    _SectionTitle(
+                      'Bahan-bahan',
+                      trailing:
+                          '${controller.checkedIngredients.length}/${meal.ingredients.length} siap',
+                    ),
+                    for (final (index, item) in meal.ingredients.indexed)
+                      _IngredientTile(
+                        label: item,
+                        checked: controller.checkedIngredients.contains(index),
+                        onTap: () => controller.toggleIngredient(index),
+                      ),
+                    const SizedBox(height: 24),
+                    _SectionTitle('Langkah Memasak', trailing: '${meal.steps.length} langkah'),
+                    for (final (index, step) in meal.steps.indexed)
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        padding: const EdgeInsets.only(bottom: 14),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 7, right: 10),
-                              child: Icon(Icons.circle, size: 7, color: scheme.primary),
+                            CircleAvatar(
+                              radius: 14,
+                              backgroundColor: scheme.primary,
+                              foregroundColor: Colors.white,
+                              child: Text(
+                                '${index + 1}',
+                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                              ),
                             ),
-                            Expanded(child: Text(item, style: const TextStyle(fontSize: 15))),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(step, style: const TextStyle(fontSize: 15, height: 1.55)),
+                            ),
                           ],
                         ),
                       ),
-                    const SizedBox(height: 20),
-                    const _SectionTitle('Langkah Memasak'),
-                    Text(meal.instructions, style: const TextStyle(fontSize: 15, height: 1.6)),
                   ],
                 ],
               ),
@@ -115,15 +132,67 @@ class DetailView extends GetView<DetailController> {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text);
+  const _SectionTitle(this.text, {this.trailing});
 
   final String text;
+  final String? trailing;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+        ),
+        if (trailing != null)
+          Text(
+            trailing!,
+            style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+      ],
+    ),
   );
+}
+
+/// Bahan yang bisa dicentang sambil menyiapkan bahan di dapur.
+class _IngredientTile extends StatelessWidget {
+  const _IngredientTile({required this.label, required this.checked, required this.onTap});
+
+  final String label;
+  final bool checked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            Icon(
+              checked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+              color: checked ? scheme.primary : scheme.outline,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: checked ? scheme.onSurfaceVariant : null,
+                  decoration: checked ? TextDecoration.lineThrough : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ErrorBox extends StatelessWidget {

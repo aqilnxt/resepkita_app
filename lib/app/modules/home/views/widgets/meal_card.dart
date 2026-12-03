@@ -21,17 +21,43 @@ class MealCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Hero(
-                tag: 'meal-${meal.id}',
-                child: CachedNetworkImage(
-                  imageUrl: meal.thumbnail,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => ColoredBox(color: scheme.surfaceContainerHighest),
-                  errorWidget: (context, url, error) => ColoredBox(
-                    color: scheme.surfaceContainerHighest,
-                    child: Icon(Icons.no_photography_outlined, color: scheme.onSurfaceVariant),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Hero(
+                    tag: 'meal-${meal.id}',
+                    child: CachedNetworkImage(
+                      imageUrl: meal.thumbnail,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) =>
+                          ColoredBox(color: scheme.surfaceContainerHighest),
+                      errorWidget: (context, url, error) => ColoredBox(
+                        color: scheme.surfaceContainerHighest,
+                        child: Icon(Icons.no_photography_outlined, color: scheme.onSurfaceVariant),
+                      ),
+                    ),
                   ),
-                ),
+                  if (meal.category.isNotEmpty)
+                    Positioned(
+                      left: 8,
+                      top: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withAlpha(150),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          meal.category,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
             Padding(
@@ -45,13 +71,21 @@ class MealCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25),
                   ),
-                  if (meal.subtitle.isNotEmpty) ...[
+                  if (meal.area.isNotEmpty) ...[
                     const SizedBox(height: 4),
-                    Text(
-                      meal.subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                    Row(
+                      children: [
+                        Icon(Icons.place_outlined, size: 14, color: scheme.onSurfaceVariant),
+                        const SizedBox(width: 3),
+                        Expanded(
+                          child: Text(
+                            meal.area,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ],

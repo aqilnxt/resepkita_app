@@ -38,6 +38,25 @@ class MealModel {
   /// true jika data berasal dari filter.php yang belum memuat bahan & langkah.
   bool get isPartial => instructions.isEmpty;
 
+  /// Langkah memasak bernomor. API kadang menulis "STEP 1" atau angka di baris sendiri,
+  /// kadang satu paragraf panjang, jadi keduanya dirapikan di sini.
+  List<String> get steps {
+    final marker = RegExp(r'^(step\s*)?\d+[.):]?$', caseSensitive: false);
+    var parts = instructions
+        .split(RegExp(r'[\r\n]+'))
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty && !marker.hasMatch(line))
+        .toList();
+    if (parts.length <= 1 && instructions.isNotEmpty) {
+      parts = instructions
+          .split(RegExp(r'(?<=\.)\s+'))
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
+    return parts;
+  }
+
   /// Info singkat untuk kartu, misal "Chicken • Japanese".
   String get subtitle => [category, area].where((e) => e.isNotEmpty).join(' • ');
 

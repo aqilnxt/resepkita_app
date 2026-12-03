@@ -14,6 +14,13 @@ class DetailController extends GetxController {
   final isLoading = false.obs;
   final errorMessage = ''.obs;
 
+  // Bahan yang sudah disiapkan pengguna (dicentang) selama membuka resep ini
+  final checkedIngredients = <int>{}.obs;
+
+  void toggleIngredient(int index) {
+    if (!checkedIngredients.remove(index)) checkedIngredients.add(index);
+  }
+
   @override
   void onInit() {
     super.onInit();
