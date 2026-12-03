@@ -58,6 +58,12 @@ class AppTheme {
           borderSide: BorderSide(color: scheme.primary, width: 2),
         ),
       ),
+      // Chip terpilih memakai warna utama supaya jelas kategori mana yang aktif
+      chipTheme: ChipThemeData(
+        selectedColor: scheme.primary,
+        secondaryLabelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        side: BorderSide(color: border),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: scheme.primary,
