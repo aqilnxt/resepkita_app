@@ -1,14 +1,57 @@
 # ResepKita
 
-Aplikasi katalog resep masakan dunia. Kamu bisa mencari resep, membaca bahan dan langkah memasaknya, lalu menyimpannya ke daftar **Rencana Masak** di akunmu beserta catatan pribadi.
+Aplikasi katalog resep masakan dunia. Kamu bisa mencari resep, menyaringnya per kategori, membaca bahan dan langkah memasak, lalu menyimpannya ke **Rencana Masak** di akunmu beserta catatan pribadi.
 
 Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
+
+## Unduh
+
+APK rilis (`app-arm64-v8a-release.apk`) ada di tab [Releases](https://github.com/aqilnxt/resepkita_app/releases/latest).
+
+## Fitur
+
+| Halaman | Isi |
+|---|---|
+| Login & Register | Validasi real-time (`GlobalKey<FormState>`): email valid, kata sandi minimal 6 karakter, konfirmasi kata sandi. Terhubung ke Firebase Authentication lewat `AuthService`, dengan indikator loading dan pesan error berbahasa Indonesia. |
+| Home | Data nyata dari TheMealDB lewat `DioClient → RemoteDataSource → Repository`. Ada shimmer saat memuat, pesan error dengan tombol **Coba Lagi**, pencarian dengan debounce 500 ms, dan pesan saat hasil kosong. |
+| Detail | Dibuka dengan `Get.toNamed(Routes.DETAIL, arguments: meal)`. Menampilkan gambar besar, kategori, asal masakan, bahan, dan langkah memasak. Tombol **Simpan ke Rencana Masak** dijaga `AuthMiddleware`. |
+| Rencana Masak | Cloud Firestore disaring per `uid`: simpan resep beserta catatan (Create), daftar real-time (Read), ubah catatan (Update), dan hapus (Delete). Ada email akun dan tombol **Logout**. |
+
+### Fitur bonus
+
+- **Filter Kategori:** chip kategori dari `categories.php` yang tetap sinkron dengan kotak pencarian.
+- **Offline dengan Hive CE:** katalog awal disimpan lewat `MealModelAdapter` (`meal_model.g.dart`). Saat mode pesawat, Home tetap menampilkan resep tersimpan, dan pencarian tetap jalan di HP.
+- **Dark & Light Mode:** tombol matahari/bulan memakai `Get.changeThemeMode`, dan pilihannya tersimpan di SharedPreferences.
 
 ## Wireframe
 
 Rancangan 5 layar beserta alur navigasinya ada di [docs/wireframe](docs/wireframe/).
 
 ![Wireframe ResepKita](docs/wireframe/wireframe-resepkita.png)
+
+## Struktur kode (GetX MVVM)
+
+```
+lib/
+├── main.dart                 # Firebase, Hive, ThemeService, AuthService
+├── firebase_options.dart
+└── app/
+    ├── core/
+    │   ├── middleware/       # AuthMiddleware
+    │   ├── network/          # DioClient, ErrorHandler, Result
+    │   ├── services/         # AuthService, ThemeService
+    │   ├── theme/            # AppColors, AppTheme
+    │   ├── utils/            # Validators, snackbar
+    │   └── widgets/          # AuthHeader, LoadingButton
+    ├── data/
+    │   ├── local/            # MealLocalDataSource (Hive CE)
+    │   ├── models/           # MealModel (+ .g.dart), SavedRecipeModel
+    │   ├── remote/           # MealRemoteDataSource (TheMealDB)
+    │   └── repository/       # MealRepository, SavedRecipeRepository (Firestore)
+    ├── modules/              # home, detail, login, register, saved
+    │                         # (masing-masing: bindings, controllers, views)
+    └── routes/               # AppPages, Routes
+```
 
 ## Sumber data
 
@@ -20,3 +63,32 @@ Rancangan 5 layar beserta alur navigasinya ada di [docs/wireframe](docs/wirefram
 | Detail resep | `GET /lookup.php?i={id}` |
 | Daftar kategori | `GET /categories.php` |
 | Resep per kategori | `GET /filter.php?c={kategori}` |
+
+## Keamanan data
+
+Aturan Firestore ada di [`firestore.rules`](firestore.rules): setiap pengguna hanya bisa membaca, mengubah, dan menghapus dokumen `saved_recipes` dengan `uid` miliknya sendiri.
+
+## Alur Git
+
+Setiap tahap dikerjakan di branch terpisah, lalu di-merge ke `main`:
+
+`docs/wireframe` → `feat/setup-struktur` → `feat/auth` → `feat/home-api` → `feat/detail-firestore` → `feat/bonus-opsional` → `chore/release-apk`
+
+## Menjalankan
+
+```bash
+flutter pub get
+flutter run
+```
+
+Build APK rilis:
+
+```bash
+flutter build apk --split-per-abi
+```
+
+Tes otomatis (validasi form, parsing JSON, filter, dan mode offline):
+
+```bash
+flutter test
+```
