@@ -66,6 +66,8 @@ class RegisterView extends GetView<RegisterController> {
                 Obx(
                   () => TextFormField(
                     controller: controller.confirmPasswordController,
+                    // Email & sandi sudah terisi dari Login: langsung fokus ke konfirmasi
+                    autofocus: controller.passwordController.text.isNotEmpty,
                     validator: controller.validateConfirmPassword,
                     obscureText: controller.isPasswordHidden.value,
                     textInputAction: TextInputAction.done,

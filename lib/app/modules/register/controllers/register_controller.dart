@@ -21,6 +21,13 @@ class RegisterController extends GetxController {
     emailController = TextEditingController();
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
+
+    // Datang dari dialog "Daftar dengan Email Ini" di halaman Login
+    final prefill = Get.arguments;
+    if (prefill is Map) {
+      emailController.text = prefill['email'] as String? ?? '';
+      passwordController.text = prefill['password'] as String? ?? '';
+    }
   }
 
   @override
