@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 
 import 'package:resepkita_app/app/core/network/result.dart';
 import 'package:resepkita_app/app/core/services/auth_service.dart';
+import 'package:resepkita_app/app/core/utils/navigation.dart';
 import 'package:resepkita_app/app/core/utils/snackbars.dart';
+import 'package:resepkita_app/app/core/widgets/app_dialog.dart';
 import 'package:resepkita_app/app/data/models/meal_model.dart';
 import 'package:resepkita_app/app/data/models/saved_recipe_model.dart';
 import 'package:resepkita_app/app/data/repository/meal_repository.dart';
@@ -62,8 +64,9 @@ class SavedController extends GetxController {
       return;
     }
     final existing = items.firstWhereOrNull((e) => e.mealId == mealId);
-    final note = await _askNote(
-      title: existing == null ? 'Simpan "${meal.name}"' : 'Perbarui catatan "${meal.name}"',
+    final note = await showNoteDialog(
+      title: existing == null ? 'Simpan "${meal.name}"' : 'Perbarui "${meal.name}"',
+      message: 'Tambahkan catatan pribadi (opsional).',
       initial: existing?.note ?? '',
     );
     if (note != null) await save(meal, note);
@@ -79,7 +82,11 @@ class SavedController extends GetxController {
   }
 
   Future<void> editNote(SavedRecipeModel item) async {
-    final note = await _askNote(title: 'Ubah catatan', initial: item.note);
+    final note = await showNoteDialog(
+      title: 'Ubah catatan',
+      message: 'Catatan untuk ${item.mealName}.',
+      initial: item.note,
+    );
     if (note == null) return;
     try {
       await _repository.updateNote(item.id, note);
@@ -90,10 +97,12 @@ class SavedController extends GetxController {
   }
 
   Future<void> delete(SavedRecipeModel item) async {
-    final confirmed = await _confirm(
-      title: 'Hapus dari Rencana?',
-      message: '"${item.mealName}" beserta catatannya akan dihapus.',
+    final confirmed = await showConfirmDialog(
+      icon: Icons.delete_outline_rounded,
+      title: 'Hapus dari rencana?',
+      message: '"${item.mealName}" beserta catatannya akan dihapus dari Rencana Masak.',
       confirmLabel: 'Hapus',
+      danger: true,
     );
     if (!confirmed) return;
     try {
@@ -105,68 +114,22 @@ class SavedController extends GetxController {
   }
 
   Future<void> logout() async {
-    final confirmed = await _confirm(
-      title: 'Keluar dari Akun?',
-      message: 'Rencana Masak tetap tersimpan di cloud dan muncul lagi saat kamu masuk.',
+    final confirmed = await showConfirmDialog(
+      icon: Icons.logout_rounded,
+      title: 'Keluar dari akun?',
+      message: 'Rencana Masak tetap tersimpan dan muncul lagi saat kamu masuk.',
       confirmLabel: 'Keluar',
+      danger: true,
     );
     if (!confirmed) return;
     await AuthService.to.logout();
-    Get.offAllNamed(Routes.HOME);
+    backToHome();
     showSuccess('Berhasil Keluar', 'Sampai jumpa lagi di dapur!');
   }
 
   void openDetail(SavedRecipeModel item) => Get.toNamed(Routes.DETAIL, arguments: item.toMeal());
 
-  Future<String?> _askNote({required String title, required String initial}) async {
-    final textController = TextEditingController(text: initial);
-    final note = await Get.dialog<String>(
-      AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: textController,
-          autofocus: true,
-          maxLines: 3,
-          maxLength: 200,
-          decoration: const InputDecoration(
-            labelText: 'Catatan pribadi (opsional)',
-            hintText: 'Misal: masak hari Minggu, kurangi cabai',
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: Get.back, child: const Text('Batal')),
-          FilledButton(
-            onPressed: () => Get.back(result: textController.text),
-            child: const Text('Simpan'),
-          ),
-        ],
-      ),
-    );
-    textController.dispose();
-    return note;
-  }
-
-  Future<bool> _confirm({
-    required String title,
-    required String message,
-    required String confirmLabel,
-  }) async {
-    final result = await Get.dialog<bool>(
-      AlertDialog(
-        title: Text(title),
-        content: Text(message),
-        actions: [
-          TextButton(onPressed: () => Get.back(result: false), child: const Text('Batal')),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
-            onPressed: () => Get.back(result: true),
-            child: Text(confirmLabel),
-          ),
-        ],
-      ),
-    );
-    return result ?? false;
-  }
+  void openHome() => backToHome();
 
   @override
   void onClose() {

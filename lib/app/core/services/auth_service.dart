@@ -47,6 +47,9 @@ class AuthService extends GetxService {
     _applyUser(credential.user);
   }
 
+  /// Kirim email berisi link untuk membuat kata sandi baru.
+  Future<void> sendPasswordReset(String email) => _auth.sendPasswordResetEmail(email: email.trim());
+
   Future<void> logout() async {
     await _auth.signOut();
     _applyUser(null);

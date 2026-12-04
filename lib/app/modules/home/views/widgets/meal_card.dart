@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import 'package:resepkita_app/app/core/theme/app_colors.dart';
 import 'package:resepkita_app/app/data/models/meal_model.dart';
 
+/// Component "Kartu Resep": foto + label kategori, nama (maks. 2 baris), asal.
 class MealCard extends StatelessWidget {
   const MealCard({super.key, required this.meal, this.onTap});
 
@@ -11,16 +13,17 @@ class MealCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
+    final t = context.tokens;
+    final text = Theme.of(context).textTheme;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -29,70 +32,53 @@ class MealCard extends StatelessWidget {
                     child: CachedNetworkImage(
                       imageUrl: meal.thumbnail,
                       fit: BoxFit.cover,
-                      placeholder: (context, url) =>
-                          ColoredBox(color: scheme.surfaceContainerHighest),
+                      placeholder: (context, url) => ColoredBox(color: t.skeleton),
                       errorWidget: (context, url, error) => ColoredBox(
-                        color: scheme.surfaceContainerHighest,
-                        child: Icon(Icons.no_photography_outlined, color: scheme.onSurfaceVariant),
+                        color: t.skeleton,
+                        child: Icon(Icons.no_photography_outlined, color: t.textMuted),
                       ),
                     ),
                   ),
                   if (meal.category.isNotEmpty)
                     Positioned(
-                      left: 8,
-                      top: 8,
+                      left: 10,
+                      top: 10,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: Colors.black.withAlpha(150),
-                          borderRadius: BorderRadius.circular(20),
+                          color: Colors.white.withAlpha(235),
+                          borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
                           meal.category,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: text.labelSmall?.copyWith(color: AppColors.onPrimary),
                         ),
                       ),
                     ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    meal.name,
-                    maxLines: 2,
+          ),
+          const SizedBox(height: 10),
+          Text(meal.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.titleMedium),
+          if (meal.area.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Icon(Icons.location_on_outlined, size: 15, color: t.textMuted),
+                const SizedBox(width: 3),
+                Expanded(
+                  child: Text(
+                    meal.area,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.25),
+                    style: text.bodyMedium?.copyWith(color: t.textMuted, fontSize: 12),
                   ),
-                  if (meal.area.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(Icons.place_outlined, size: 14, color: scheme.onSurfaceVariant),
-                        const SizedBox(width: 3),
-                        Expanded(
-                          child: Text(
-                            meal.area,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
+                ),
+              ],
             ),
           ],
-        ),
+        ],
       ),
     );
   }
