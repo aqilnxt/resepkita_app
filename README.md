@@ -84,6 +84,18 @@ Setiap tahap dikerjakan di branch terpisah, lalu di-merge ke `main`:
 
 `docs/wireframe` → `feat/setup-struktur` → `feat/auth` → `feat/home-api` → `feat/detail-firestore` → `feat/bonus-opsional` → `chore/release-apk`
 
+Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sama (satu branch per perubahan, lalu di-merge ke `main`):
+
+| Branch | Isi |
+|---|---|
+| `feat/login-ux` | Saat login gagal, tawarkan daftar dengan email yang sama |
+| `feat/ui-polish` | Rapikan tampilan Home & Detail (checklist bahan, langkah bernomor) |
+| `feat/redesign-ui` | Terapkan design system (Poppins, token warna terang/gelap, shared widget) dan fitur lupa sandi |
+| `fix/login-snackbar` | Tampilkan snackbar error saat login gagal |
+| `docs/wireframe-update` | Perbarui wireframe agar sesuai desain akhir |
+| `docs/readme-alur-git` | Jelaskan branch tambahan di README |
+| `chore/release-v1.1.0`, `chore/release-v1.2.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
+
 ## Menjalankan
 
 ```bash
