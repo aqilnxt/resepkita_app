@@ -55,10 +55,10 @@ class LoginController extends GetxController {
     } on FirebaseAuthException catch (e) {
       // Firebase sengaja tidak membedakan "email belum terdaftar" dan "sandi salah"
       // (email enumeration protection), jadi tawarkan dua jalan sekaligus.
+      // Snackbar "Email atau kata sandi salah." selalu tampil (Get.snackbar sesuai rubrik)
+      showError('Gagal Masuk', AuthService.mapError(e));
       if (const {'invalid-credential', 'user-not-found', 'wrong-password'}.contains(e.code)) {
         await _offerRegister();
-      } else {
-        showError('Gagal Masuk', AuthService.mapError(e));
       }
     } catch (e) {
       showError('Gagal Masuk', AuthService.mapError(e));
