@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 /// Snackbar seragam untuk pesan sukses dan gagal.
 void showSuccess(String title, String message) => _show(title, message, AppColors.success);
 
-void showError(String title, String message) => _show(title, message, AppColors.error);
+void showError(String title, String message) => _show(title, message, AppColors.danger);
 
 void _show(String title, String message, Color color) {
   Get.snackbar(

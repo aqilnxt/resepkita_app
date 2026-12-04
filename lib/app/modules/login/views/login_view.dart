@@ -1,91 +1,89 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:resepkita_app/app/core/widgets/auth_header.dart';
+import 'package:resepkita_app/app/core/widgets/app_button.dart';
+import 'package:resepkita_app/app/core/widgets/app_text_field.dart';
 
 import '../controllers/login_controller.dart';
+import 'widgets/auth_layout.dart';
+import 'widgets/forgot_password_sheet.dart';
 
 class LoginView extends GetView<LoginController> {
   const LoginView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      appBar: AppBar(),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-          child: Form(
-            key: controller.formKey,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const AuthHeader(
-                  title: 'Masuk ke ResepKita',
-                  subtitle: 'Simpan resep favorit dan rencana masakmu di akun pribadi.',
-                ),
-                TextFormField(
-                  controller: controller.emailController,
-                  validator: controller.validateEmail,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    hintText: 'nama@gmail.com',
-                    prefixIcon: Icon(Icons.mail_outline_rounded),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Obx(
-                  () => TextFormField(
-                    controller: controller.passwordController,
-                    validator: controller.validatePassword,
-                    obscureText: controller.isPasswordHidden.value,
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => controller.login(),
-                    autofillHints: const [AutofillHints.password],
-                    decoration: InputDecoration(
-                      labelText: 'Kata sandi',
-                      hintText: 'Minimal 6 karakter',
-                      prefixIcon: const Icon(Icons.lock_outline_rounded),
-                      suffixIcon: IconButton(
-                        tooltip: controller.isPasswordHidden.value
-                            ? 'Tampilkan kata sandi'
-                            : 'Sembunyikan kata sandi',
-                        icon: Icon(
-                          controller.isPasswordHidden.value
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                        ),
-                        onPressed: controller.togglePasswordVisibility,
-                      ),
+    return AuthLayout(
+      eyebrow: 'Selamat datang!',
+      title: 'Masuk ke ResepKita',
+      subtitle: 'Simpan resep favorit dan rencana masakmu.',
+      child: Form(
+        key: controller.formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        child: AutofillGroup(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AppTextField(
+                label: 'Email',
+                controller: controller.emailController,
+                validator: controller.validateEmail,
+                icon: Icons.mail_outline_rounded,
+                hint: 'nama@gmail.com',
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.email],
+              ),
+              const SizedBox(height: 18),
+              Obx(
+                () => AppTextField(
+                  label: 'Kata sandi',
+                  controller: controller.passwordController,
+                  validator: controller.validatePassword,
+                  icon: Icons.lock_outline_rounded,
+                  hint: 'Minimal 6 karakter',
+                  obscureText: controller.isPasswordHidden.value,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => controller.login(),
+                  autofillHints: const [AutofillHints.password],
+                  suffix: IconButton(
+                    tooltip: controller.isPasswordHidden.value
+                        ? 'Tampilkan kata sandi'
+                        : 'Sembunyikan kata sandi',
+                    icon: Icon(
+                      controller.isPasswordHidden.value
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
                     ),
+                    onPressed: controller.togglePasswordVisibility,
                   ),
                 ),
-                const SizedBox(height: 28),
-                Obx(
-                  () => LoadingButton(
-                    label: 'Masuk',
-                    isLoading: controller.isLoading.value,
-                    onPressed: controller.login,
-                  ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    controller.prepareForgotPassword();
+                    Get.bottomSheet(const ForgotPasswordSheet(), isScrollControlled: true);
+                  },
+                  child: Text('Lupa sandi?', style: Theme.of(context).textTheme.labelMedium),
                 ),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Belum punya akun?', style: TextStyle(color: scheme.onSurfaceVariant)),
-                    TextButton(
-                      onPressed: controller.openRegister,
-                      child: const Text('Daftar Sekarang'),
-                    ),
-                  ],
+              ),
+              const SizedBox(height: 8),
+              Obx(
+                () => AppButton(
+                  label: 'Masuk',
+                  isLoading: controller.isLoading.value,
+                  onPressed: controller.login,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 16),
+              AuthFooterLink(
+                question: 'Belum punya akun?',
+                link: 'Daftar Sekarang',
+                onTap: controller.openRegister,
+              ),
+            ],
           ),
         ),
       ),

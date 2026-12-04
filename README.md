@@ -17,11 +17,21 @@ APK rilis (`app-arm64-v8a-release.apk`) ada di tab [Releases](https://github.com
 | Detail | Dibuka dengan `Get.toNamed(Routes.DETAIL, arguments: meal)`. Menampilkan gambar besar, kategori, asal masakan, bahan, dan langkah memasak. Tombol **Simpan ke Rencana Masak** dijaga `AuthMiddleware`. |
 | Rencana Masak | Cloud Firestore disaring per `uid`: simpan resep beserta catatan (Create), daftar real-time (Read), ubah catatan (Update), dan hapus (Delete). Ada email akun dan tombol **Logout**. |
 
+Tambahan:
+
+- **Lupa sandi:** kirim link reset kata sandi lewat Firebase dari halaman Login.
+- **Login gagal:** ada pilihan langsung daftar dengan email yang sama.
+- **Detail:** bahan dan langkah memasak bisa dicentang, ada tombol video YouTube, dan catatan tersimpan tampil di Detail.
+
 ### Fitur bonus
 
 - **Filter Kategori:** chip kategori dari `categories.php` yang tetap sinkron dengan kotak pencarian.
 - **Offline dengan Hive CE:** katalog awal disimpan lewat `MealModelAdapter` (`meal_model.g.dart`). Saat mode pesawat, Home tetap menampilkan resep tersimpan, dan pencarian tetap jalan di HP.
 - **Dark & Light Mode:** tombol matahari/bulan memakai `Get.changeThemeMode`, dan pilihannya tersimpan di SharedPreferences.
+
+## Desain
+
+UI mengikuti design system di FigCraft: warna kuning `#FFC529`, font Poppins, dan token warna terang/gelap yang sama dengan `AppColors`/`AppTokens` di `lib/app/core/theme/`. Komponen bersama (tombol, chip, input, dialog, pesan state, banner offline) ada di `lib/app/core/widgets/`.
 
 ## Wireframe
 

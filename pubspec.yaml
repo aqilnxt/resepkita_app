@@ -45,6 +45,7 @@ dependencies:
   intl: ^0.20.3
   hive_ce: ^2.24.0
   hive_ce_flutter: ^2.6.0
+  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -69,6 +70,20 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/icons/logo.png
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -108,5 +123,5 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   image_path: "assets/icons/app_icon.png"
   min_sdk_android: 21
-  adaptive_icon_background: "#FFF7ED"
+  adaptive_icon_background: "#FFF4D1"
   adaptive_icon_foreground: "assets/icons/app_icon.png"

@@ -21,6 +21,14 @@ class SavedRecipeRepository {
     });
   }
 
+  /// Status satu resep milik pengguna (null jika belum disimpan), untuk halaman Detail.
+  Stream<SavedRecipeModel?> watchOne(String uid, String mealId) {
+    return _collection.doc(SavedRecipeModel.docIdFor(uid, mealId)).snapshots().map((doc) {
+      final data = doc.data();
+      return data == null ? null : SavedRecipeModel.fromMap(data, doc.id);
+    });
+  }
+
   /// Create. Jika resep sudah ada, catatannya diperbarui (merge).
   Future<void> save(String uid, MealModel meal, String note) {
     return _collection.doc(SavedRecipeModel.docIdFor(uid, meal.id)).set({

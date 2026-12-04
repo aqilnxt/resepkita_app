@@ -2,77 +2,131 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
+/// Tema terang & gelap: Poppins + token dari design system.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get lightTheme => _build(Brightness.light);
-  static ThemeData get darkTheme => _build(Brightness.dark);
+  static ThemeData get lightTheme => _build(Brightness.light, AppColors.light);
+  static ThemeData get darkTheme => _build(Brightness.dark, AppColors.dark);
 
-  static ThemeData _build(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
+  // Skala teks = text styles di FigCraft (Display, Headline, Title, Subtitle, Body, ...)
+  static TextTheme _textTheme(Color primary, Color secondary) => TextTheme(
+    displaySmall: TextStyle(
+      fontSize: 28,
+      height: 36 / 28,
+      fontWeight: FontWeight.w700,
+      color: primary,
+    ),
+    headlineSmall: TextStyle(
+      fontSize: 24,
+      height: 32 / 24,
+      fontWeight: FontWeight.w700,
+      color: primary,
+    ),
+    titleLarge: TextStyle(
+      fontSize: 19,
+      height: 26 / 19,
+      fontWeight: FontWeight.w700,
+      color: primary,
+    ),
+    titleMedium: TextStyle(
+      fontSize: 16,
+      height: 22 / 16,
+      fontWeight: FontWeight.w600,
+      color: primary,
+    ),
+    bodyLarge: TextStyle(fontSize: 15, height: 22 / 15, color: primary),
+    bodyMedium: TextStyle(fontSize: 13, height: 20 / 13, color: secondary),
+    labelLarge: TextStyle(
+      fontSize: 16,
+      height: 22 / 16,
+      fontWeight: FontWeight.w600,
+      color: primary,
+    ),
+    labelMedium: TextStyle(
+      fontSize: 13,
+      height: 18 / 13,
+      fontWeight: FontWeight.w600,
+      color: primary,
+    ),
+    labelSmall: TextStyle(
+      fontSize: 11,
+      height: 16 / 11,
+      fontWeight: FontWeight.w600,
+      color: primary,
+    ),
+  );
+
+  static ThemeData _build(Brightness brightness, AppTokens t) {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       brightness: brightness,
-      primary: isDark ? const Color(0xFFEA580C) : AppColors.primary,
-      surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      primary: AppColors.primary,
+      onPrimary: AppColors.onPrimary,
+      surface: t.background,
+      onSurface: t.textPrimary,
+      onSurfaceVariant: t.textMuted,
+      error: t.error,
     );
-    final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
+      fontFamily: 'Poppins',
       colorScheme: scheme,
-      scaffoldBackgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      extensions: [t],
+      scaffoldBackgroundColor: t.background,
+      textTheme: _textTheme(t.textPrimary, t.textSecondary),
       appBarTheme: AppBarTheme(
-        backgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
-        foregroundColor: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
+        backgroundColor: t.background,
+        foregroundColor: t.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
+        centerTitle: true,
         titleTextStyle: TextStyle(
-          fontSize: 20,
+          fontFamily: 'Poppins',
+          fontSize: 18,
           fontWeight: FontWeight.w700,
-          color: isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        elevation: 0,
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: border),
+          color: t.textPrimary,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        fillColor: t.field,
+        hintStyle: TextStyle(color: t.textMuted, fontSize: 15),
+        prefixIconColor: t.textMuted,
+        suffixIconColor: t.textMuted,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: border),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: border),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: scheme.primary, width: 2),
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
-      ),
-      // Chip terpilih memakai warna utama supaya jelas kategori mana yang aktif
-      chipTheme: ChipThemeData(
-        selectedColor: scheme.primary,
-        secondaryLabelStyle: const TextStyle(color: Colors.white),
-        side: BorderSide(color: border),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: scheme.primary,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(52),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: t.error, width: 1.5),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: t.error, width: 2),
+        ),
+        errorStyle: TextStyle(color: t.error, fontSize: 13),
       ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: t.textPrimary,
+        selectionColor: AppColors.primary.withAlpha(110),
+        selectionHandleColor: AppColors.primary,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.primary),
+      snackBarTheme: SnackBarThemeData(backgroundColor: t.textPrimary),
+      dividerTheme: DividerThemeData(color: t.line, thickness: 1, space: 1),
     );
   }
 }
