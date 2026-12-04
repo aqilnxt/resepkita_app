@@ -1,153 +1,236 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1260" viewBox="0 0 2600 1260" font-family="Fira Sans, sans-serif">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker></defs>
-<rect width="2600" height="1260" fill="#FFFFFF"/>
-<text x="60" y="70" font-size="40" font-weight="700" fill="#111827">ResepKita — Wireframe &amp; Alur Layar</text>
-<text x="60" y="110" font-size="22" fill="#4B5563">Proyek Akhir Bootcamp Flutter SMK • API: TheMealDB • GetX MVVM + Firebase Auth + Cloud Firestore</text>
-<text x="60" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="start">1. Login</text>
-<rect x="60" y="250" width="360" height="720" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
-<rect x="190" y="260" width="100" height="10" rx="5" fill="#111827" stroke="none" stroke-width="2"/>
-<text x="580" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="start">2. Register</text>
-<rect x="580" y="250" width="360" height="720" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
-<rect x="710" y="260" width="100" height="10" rx="5" fill="#111827" stroke="none" stroke-width="2"/>
-<text x="1100" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="start">3. Home (Beranda)</text>
-<rect x="1100" y="250" width="360" height="720" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
-<rect x="1230" y="260" width="100" height="10" rx="5" fill="#111827" stroke="none" stroke-width="2"/>
-<text x="1620" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="start">4. Detail Resep</text>
-<rect x="1620" y="250" width="360" height="720" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
-<rect x="1750" y="260" width="100" height="10" rx="5" fill="#111827" stroke="none" stroke-width="2"/>
-<text x="2140" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="start">5. Rencana Masak (Catatan Akun)</text>
-<rect x="2140" y="250" width="360" height="720" rx="28" fill="#F9FAFB" stroke="#111827" stroke-width="2"/>
-<rect x="2270" y="260" width="100" height="10" rx="5" fill="#111827" stroke="none" stroke-width="2"/>
-<circle cx="240" cy="360" r="44" fill="#FED7AA"/>
-<text x="240" y="368" font-size="16" font-weight="400" fill="#9A3412" text-anchor="middle">logo</text>
-<text x="240" y="440" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Masuk ke ResepKita</text>
-<rect x="90" y="480" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="104" y="509" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Email</text>
-<rect x="90" y="550" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="104" y="579" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Kata sandi (min. 6)</text>
-<text x="90" y="620" font-size="14" font-weight="400" fill="#DC2626" text-anchor="start">⚠ pesan validasi real-time</text>
-<rect x="90" y="650" width="300" height="50" rx="10" fill="#C2410C" stroke="none" stroke-width="2"/>
-<text x="240.0" y="682" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Masuk</text>
-<text x="240" y="750" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">Belum punya akun? Daftar</text>
-<text x="90" y="930" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">snackbar error: sandi salah</text>
-<text x="760" y="340" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Buat Akun Baru</text>
-<rect x="610" y="380" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="624" y="409" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Email</text>
-<rect x="610" y="450" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="624" y="479" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Kata sandi</text>
-<rect x="610" y="520" width="300" height="46" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="624" y="549" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">Konfirmasi kata sandi</text>
-<rect x="610" y="600" width="300" height="50" rx="10" fill="#C2410C" stroke="none" stroke-width="2"/>
-<text x="760.0" y="632" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Daftar</text>
-<text x="760" y="700" font-size="16" font-weight="700" fill="#C2410C" text-anchor="middle">Sudah punya akun? Masuk</text>
-<rect x="1100" y="280" width="360" height="56" rx="0" fill="#FFF7ED" stroke="none" stroke-width="2"/>
-<text x="1120" y="316" font-size="20" font-weight="700" fill="#111827" text-anchor="start">ResepKita</text>
-<circle cx="1325" cy="308" r="18" fill="#FED7AA"/>
-<text x="1325" y="314" font-size="14" font-weight="400" fill="#9A3412" text-anchor="middle">☀/☾</text>
-<circle cx="1371" cy="308" r="18" fill="#FED7AA"/>
-<text x="1371" y="314" font-size="14" font-weight="400" fill="#9A3412" text-anchor="middle">🔖</text>
-<circle cx="1417" cy="308" r="18" fill="#FED7AA"/>
-<text x="1417" y="314" font-size="14" font-weight="400" fill="#9A3412" text-anchor="middle">👤</text>
-<rect x="1120" y="350" width="320" height="44" rx="22" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
-<text x="1136" y="378" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">🔍 Cari resep...</text>
-<rect x="1120" y="408" width="62" height="30" rx="15" fill="#C2410C" stroke="#C2410C" stroke-width="2"/>
-<text x="1151.0" y="428" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="middle">Semua</text>
-<rect x="1188" y="408" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
-<text x="1215.0" y="428" font-size="13" font-weight="400" fill="#C2410C" text-anchor="middle">Beef</text>
-<rect x="1248" y="408" width="78" height="30" rx="15" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
-<text x="1287.0" y="428" font-size="13" font-weight="400" fill="#C2410C" text-anchor="middle">Chicken</text>
-<rect x="1332" y="408" width="78" height="30" rx="15" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
-<text x="1371.0" y="428" font-size="13" font-weight="400" fill="#C2410C" text-anchor="middle">Dessert</text>
-<rect x="1120" y="455" width="155" height="200" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="1128" y="463" width="139" height="110" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<text x="1197" y="523" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">gambar</text>
-<rect x="1130" y="587" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="1130" y="607" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1285" y="455" width="155" height="200" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="1293" y="463" width="139" height="110" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<text x="1362" y="523" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">gambar</text>
-<rect x="1295" y="587" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="1295" y="607" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1120" y="670" width="155" height="200" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="1128" y="678" width="139" height="110" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<text x="1197" y="738" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">gambar</text>
-<rect x="1130" y="802" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="1130" y="822" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1285" y="670" width="155" height="200" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="1293" y="678" width="139" height="110" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<text x="1362" y="738" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">gambar</text>
-<rect x="1295" y="802" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="1295" y="822" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<text x="1120" y="910" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">State: shimmer loading • error + [Coba Lagi]</text>
-<text x="1120" y="934" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">• hasil kosong + pesan ramah</text>
-<rect x="1622" y="280" width="356" height="220" rx="0" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<text x="1800" y="400" font-size="18" font-weight="400" fill="#9CA3AF" text-anchor="middle">gambar besar</text>
-<text x="1640" y="535" font-size="22" font-weight="700" fill="#111827" text-anchor="start">Nama Resep</text>
-<rect x="1640" y="550" width="90" height="28" rx="14" fill="#FFEDD5" stroke="none" stroke-width="2"/>
-<text x="1685" y="569" font-size="13" font-weight="400" fill="#9A3412" text-anchor="middle">Kategori</text>
-<rect x="1740" y="550" width="90" height="28" rx="14" fill="#FFEDD5" stroke="none" stroke-width="2"/>
-<text x="1785" y="569" font-size="13" font-weight="400" fill="#9A3412" text-anchor="middle">Asal</text>
-<text x="1640" y="610" font-size="17" font-weight="700" fill="#111827" text-anchor="start">Bahan-bahan</text>
-<rect x="1640" y="622" width="320" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="640" width="290" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="658" width="260" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="676" width="320" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<text x="1640" y="720" font-size="17" font-weight="700" fill="#111827" text-anchor="start">Langkah memasak</text>
-<rect x="1640" y="732" width="320" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="750" width="290" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="768" width="260" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="786" width="320" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="804" width="290" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="1640" y="870" width="320" height="50" rx="10" fill="#C2410C" stroke="none" stroke-width="2"/>
-<text x="1800.0" y="902" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">🔖 Simpan ke Rencana Masak</text>
-<rect x="2140" y="280" width="360" height="56" rx="0" fill="#FFF7ED" stroke="none" stroke-width="2"/>
-<text x="2160" y="316" font-size="20" font-weight="700" fill="#111827" text-anchor="start">Rencana Masak</text>
-<rect x="2160" y="350" width="320" height="70" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<text x="2174" y="380" font-size="16" font-weight="700" fill="#111827" text-anchor="start">siswa@email.com</text>
-<rect x="2375" y="367" width="92" height="36" rx="8" fill="#FEE2E2" stroke="none" stroke-width="2"/>
-<text x="2421" y="391" font-size="15" font-weight="700" fill="#DC2626" text-anchor="middle">Logout</text>
-<rect x="2160" y="440" width="320" height="96" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="2170" y="450" width="76" height="76" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="458" width="140" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="2258" y="480" width="170" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="498" width="120" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<text x="2460" y="496" font-size="22" font-weight="400" fill="#DC2626" text-anchor="middle">🗑</text>
-<rect x="2160" y="550" width="320" height="96" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="2170" y="560" width="76" height="76" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="568" width="140" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="2258" y="590" width="170" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="608" width="120" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<text x="2460" y="606" font-size="22" font-weight="400" fill="#DC2626" text-anchor="middle">🗑</text>
-<rect x="2160" y="660" width="320" height="96" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
-<rect x="2170" y="670" width="76" height="76" rx="8" fill="#E5E7EB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="678" width="140" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
-<rect x="2258" y="700" width="170" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<rect x="2258" y="718" width="120" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
-<text x="2460" y="716" font-size="22" font-weight="400" fill="#DC2626" text-anchor="middle">🗑</text>
-<rect x="2170" y="780" width="300" height="150" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
-<text x="2190" y="812" font-size="16" font-weight="700" fill="#111827" text-anchor="start">Dialog: Tambah catatan</text>
-<rect x="2190" y="828" width="260" height="44" rx="8" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
-<text x="2204" y="856" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">Catatan pribadi...</text>
-<rect x="2340" y="882" width="110" height="36" rx="8" fill="#C2410C" stroke="none" stroke-width="2"/>
-<text x="2395" y="906" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Simpan</text>
-<path d="M420 510 L580 510" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="500.0" y="498" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Daftar Sekarang</text>
-<path d="M580 580 L420 580" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="500.0" y="610" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Sudah punya akun</text>
-<path d="M940 670 L1100 670" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="1020.0" y="638" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Login / Daftar</text>
-<text x="1020.0" y="658" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">berhasil</text>
-<path d="M1460 570 L1620 570" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="1540.0" y="512" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Klik kartu resep</text>
-<text x="1540.0" y="532" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">toNamed(DETAIL,</text>
-<text x="1540.0" y="552" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">arguments: meal)</text>
-<path d="M1980 895 L2140 895" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="2060.0" y="862" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Simpan</text>
-<text x="2060.0" y="882" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">(sudah login)</text>
-<path d="M1371 290 C 1371 130, 2320 130, 2320 250" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="1820.0" y="150" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Ikon 🔖 di AppBar → Rencana Masak (rute terproteksi AuthMiddleware)</text>
-<path d="M1800 970 C 1800 1140, 240 1140, 240 970" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ar)"/>
-<text x="1020.0" y="1150" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">AuthMiddleware: belum login saat Simpan / buka Rencana Masak → dicegat ke Login, lalu kembali ke rute tujuan</text>
-<path d="M2401 970 C 2401 1050, 1360 1050, 1360 970" fill="none" stroke="#C2410C" stroke-width="3"  marker-end="url(#ar)"/>
-<text x="2020.0" y="1075" font-size="15" font-weight="600" fill="#9A3412" text-anchor="middle">Logout → kembali ke Home sebagai tamu</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1300" viewBox="0 0 2600 1300" font-family="Poppins, Fira Sans, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8860B"/></marker><clipPath id="p0"><rect x="60" y="250" width="360" height="760" rx="28"/></clipPath><clipPath id="p1"><rect x="580" y="250" width="360" height="760" rx="28"/></clipPath><clipPath id="p2"><rect x="1100" y="250" width="360" height="760" rx="28"/></clipPath><clipPath id="p3"><rect x="1620" y="250" width="360" height="760" rx="28"/></clipPath><clipPath id="p4"><rect x="2140" y="250" width="360" height="760" rx="28"/></clipPath></defs>
+<rect width="2600" height="1300" fill="#FFFFFF"/>
+<text x="60" y="70" font-size="40" font-weight="700" fill="#1D1D1F">ResepKita — Wireframe &amp; Alur Layar</text>
+<text x="60" y="110" font-size="22" fill="#4B5563">Proyek Akhir Bootcamp Flutter SMK • API: TheMealDB • GetX MVVM + Firebase Auth + Cloud Firestore • Bonus: Filter Kategori, Hive Offline, Dark Mode</text>
+<text x="60" y="230" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">1. Login</text>
+<rect x="60" y="250" width="360" height="760" rx="28" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="190" y="260" width="100" height="10" rx="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="580" y="230" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">2. Register</text>
+<rect x="580" y="250" width="360" height="760" rx="28" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="710" y="260" width="100" height="10" rx="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1100" y="230" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">3. Home (Beranda)</text>
+<rect x="1100" y="250" width="360" height="760" rx="28" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="1230" y="260" width="100" height="10" rx="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1620" y="230" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">4. Detail Resep</text>
+<rect x="1620" y="250" width="360" height="760" rx="28" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="1750" y="260" width="100" height="10" rx="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="2140" y="230" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">5. Rencana Masak (Catatan Akun)</text>
+<rect x="2140" y="250" width="360" height="760" rx="28" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="2270" y="260" width="100" height="10" rx="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<g clip-path="url(#p0)">
+<circle cx="390" cy="310" r="90" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+</g>
+<circle cx="124" cy="360" r="34" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="124" y="367" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="middle">logo</text>
+<text x="90" y="432" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">Selamat datang!</text>
+<text x="90" y="462" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="start">Masuk ke ResepKita</text>
+<text x="90" y="504" font-size="14" font-weight="600" fill="#1D1D1F" text-anchor="start">Email</text>
+<rect x="90" y="512" width="300" height="44" rx="12" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="112" cy="534" r="8" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="132" y="540" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">nama@gmail.com</text>
+<text x="90" y="584" font-size="14" font-weight="600" fill="#1D1D1F" text-anchor="start">Kata sandi</text>
+<rect x="90" y="592" width="300" height="44" rx="12" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="112" cy="614" r="8" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="132" y="620" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">Minimal 6 karakter</text>
+<text x="90" y="658" font-size="13" font-weight="400" fill="#DC2626" text-anchor="start">⚠ validasi real-time (GlobalKey&lt;FormState&gt;)</text>
+<text x="390" y="684" font-size="15" font-weight="700" fill="#1D1D1F" text-anchor="end">Lupa sandi?</text>
+<rect x="90" y="702" width="300" height="48" rx="14" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="240.0" y="733" font-size="17" font-weight="700" fill="#1D1D1F" text-anchor="middle">Masuk</text>
+<text x="205" y="790" font-size="14" font-weight="400" fill="#6B7280" text-anchor="end">Belum punya akun?</text>
+<text x="212" y="790" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="start">Daftar Sekarang</text>
+<rect x="212" y="796" width="118" height="3" rx="1" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="90" y="850" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">• Gagal login → snackbar + dialog</text>
+<text x="90" y="870" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">  &quot;Daftar dengan Email Ini&quot;</text>
+<text x="90" y="892" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">• Lupa sandi → bottom sheet kirim link</text>
+<g clip-path="url(#p1)">
+<circle cx="910" cy="310" r="90" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+</g>
+<circle cx="644" cy="360" r="34" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="644" y="367" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="middle">logo</text>
+<text x="610" y="432" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">Gratis, cuma 1 menit</text>
+<text x="610" y="462" font-size="24" font-weight="700" fill="#1D1D1F" text-anchor="start">Buat Akun Baru</text>
+<text x="610" y="504" font-size="14" font-weight="600" fill="#1D1D1F" text-anchor="start">Email</text>
+<rect x="610" y="512" width="300" height="44" rx="12" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="632" cy="534" r="8" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="652" y="540" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">nama@gmail.com</text>
+<text x="610" y="584" font-size="14" font-weight="600" fill="#1D1D1F" text-anchor="start">Kata sandi</text>
+<rect x="610" y="592" width="300" height="44" rx="12" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="632" cy="614" r="8" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="652" y="620" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">Minimal 6 karakter</text>
+<text x="610" y="664" font-size="14" font-weight="600" fill="#1D1D1F" text-anchor="start">Konfirmasi kata sandi</text>
+<rect x="610" y="672" width="300" height="44" rx="12" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="632" cy="694" r="8" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="652" y="700" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">Ulangi kata sandi</text>
+<rect x="610" y="750" width="300" height="48" rx="14" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="760.0" y="781" font-size="17" font-weight="700" fill="#1D1D1F" text-anchor="middle">Daftar</text>
+<text x="770" y="838" font-size="14" font-weight="400" fill="#6B7280" text-anchor="end">Sudah punya akun?</text>
+<text x="777" y="838" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="start">Masuk</text>
+<rect x="777" y="844" width="46" height="3" rx="1" fill="#FFC529" stroke="none" stroke-width="2"/>
+<circle cx="1136" cy="306" r="16" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="1160" y="313" font-size="19" font-weight="700" fill="#1D1D1F" text-anchor="start">ResepKita</text>
+<circle cx="1336" cy="306" r="18" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="1336" y="312" font-size="14" font-weight="400" fill="#1D1D1F" text-anchor="middle">☾</text>
+<circle cx="1380" cy="306" r="18" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="1380" y="312" font-size="14" font-weight="400" fill="#1D1D1F" text-anchor="middle">🔖</text>
+<circle cx="1424" cy="306" r="18" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="1424" y="312" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="middle">👤</text>
+<text x="1120" y="354" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">Halo, Koki!</text>
+<text x="1120" y="380" font-size="21" font-weight="700" fill="#1D1D1F" text-anchor="start">Mau masak apa</text>
+<rect x="1118" y="388" width="104" height="28" rx="8" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="1124" y="409" font-size="21" font-weight="700" fill="#1D1D1F" text-anchor="start">hari ini?</text>
+<rect x="1120" y="430" width="320" height="42" rx="14" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="1136" y="456" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">🔍 Cari resep, misal: chicken</text>
+<g clip-path="url(#p2)">
+<rect x="1120" y="484" width="74" height="30" rx="15" fill="#FFC529" stroke="none" stroke-width="2"/>
+<circle cx="1132" cy="499" r="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1141" y="504" font-size="12" font-weight="600" fill="#1D1D1F" text-anchor="start">Semua</text>
+<rect x="1200" y="484" width="66" height="30" rx="15" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="1212" cy="499" r="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1221" y="504" font-size="12" font-weight="600" fill="#1D1D1F" text-anchor="start">Beef</text>
+<rect x="1272" y="484" width="90" height="30" rx="15" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="1284" cy="499" r="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1293" y="504" font-size="12" font-weight="600" fill="#1D1D1F" text-anchor="start">Chicken</text>
+<rect x="1368" y="484" width="90" height="30" rx="15" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<circle cx="1380" cy="499" r="5" fill="#1D1D1F" stroke="none" stroke-width="2"/>
+<text x="1389" y="504" font-size="12" font-weight="600" fill="#1D1D1F" text-anchor="start">Dessert</text>
+</g>
+<text x="1120" y="542" font-size="17" font-weight="700" fill="#1D1D1F" text-anchor="start">Resep Populer</text>
+<text x="1440" y="542" font-size="12" font-weight="400" fill="#6B7280" text-anchor="end">25 resep</text>
+<rect x="1120" y="556" width="155" height="130" rx="16" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<text x="1197" y="626" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">foto</text>
+<rect x="1128" y="564" width="64" height="20" rx="10" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1160" y="578" font-size="10" font-weight="600" fill="#1D1D1F" text-anchor="middle">kategori</text>
+<rect x="1122" y="698" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="1122" y="718" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<rect x="1285" y="556" width="155" height="130" rx="16" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<text x="1362" y="626" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">foto</text>
+<rect x="1293" y="564" width="64" height="20" rx="10" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1325" y="578" font-size="10" font-weight="600" fill="#1D1D1F" text-anchor="middle">kategori</text>
+<rect x="1287" y="698" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="1287" y="718" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<rect x="1120" y="752" width="155" height="130" rx="16" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<text x="1197" y="822" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">foto</text>
+<rect x="1128" y="760" width="64" height="20" rx="10" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1160" y="774" font-size="10" font-weight="600" fill="#1D1D1F" text-anchor="middle">kategori</text>
+<rect x="1122" y="894" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="1122" y="914" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<rect x="1285" y="752" width="155" height="130" rx="16" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<text x="1362" y="822" font-size="14" font-weight="400" fill="#9CA3AF" text-anchor="middle">foto</text>
+<rect x="1293" y="760" width="64" height="20" rx="10" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1325" y="774" font-size="10" font-weight="600" fill="#1D1D1F" text-anchor="middle">kategori</text>
+<rect x="1287" y="894" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="1287" y="914" width="80" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="1120" y="962" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">State: skeleton loading • error + [Coba Lagi]</text>
+<text x="1120" y="982" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">• hasil kosong + [Reset] • banner Mode offline</text>
+<rect x="1622" y="280" width="356" height="180" rx="0" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<text x="1800" y="374" font-size="18" font-weight="400" fill="#9CA3AF" text-anchor="middle">foto besar</text>
+<circle cx="1658" cy="312" r="18" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="1658" y="318" font-size="18" font-weight="700" fill="#1D1D1F" text-anchor="middle">‹</text>
+<circle cx="1942" cy="312" r="18" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="1942" y="318" font-size="13" font-weight="400" fill="#1D1D1F" text-anchor="middle">🔖</text>
+<rect x="1622" y="446" width="356" height="40" rx="22" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<rect x="1778" y="454" width="44" height="5" rx="3" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="1640" y="498" font-size="22" font-weight="700" fill="#1D1D1F" text-anchor="start">Nama Resep</text>
+<text x="1640" y="520" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">Kategori</text>
+<rect x="1640" y="532" width="86" height="28" rx="14" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<text x="1683.0" y="551" font-size="12" font-weight="500" fill="#1D1D1F" text-anchor="middle">7 bahan</text>
+<rect x="1732" y="532" width="102" height="28" rx="14" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<text x="1783.0" y="551" font-size="12" font-weight="500" fill="#1D1D1F" text-anchor="middle">4 langkah</text>
+<rect x="1840" y="532" width="62" height="28" rx="14" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<text x="1871.0" y="551" font-size="12" font-weight="500" fill="#1D1D1F" text-anchor="middle">Asal</text>
+<rect x="1640" y="572" width="320" height="48" rx="14" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+<text x="1800.0" y="603" font-size="17" font-weight="700" fill="#1D1D1F" text-anchor="middle">▶ Tonton di YouTube</text>
+<rect x="1640" y="630" width="320" height="46" rx="14" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<text x="1654" y="658" font-size="13" font-weight="600" fill="#1D1D1F" text-anchor="start">📝 Catatanmu (jika sudah disimpan)</text>
+<text x="1640" y="702" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="start">Bahan-bahan</text>
+<circle cx="1649" cy="722" r="8" fill="#FFC529" stroke="none" stroke-width="2"/>
+<rect x="1666" y="718" width="170" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="1649" cy="746" r="8" fill="#FFFFFF" stroke="#C2C2C7" stroke-width="2"/>
+<rect x="1666" y="742" width="150" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="1649" cy="770" r="8" fill="#FFFFFF" stroke="#C2C2C7" stroke-width="2"/>
+<rect x="1666" y="766" width="130" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<text x="1640" y="810" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="start">Langkah Memasak</text>
+<circle cx="1649" cy="830" r="8" fill="#FFC529" stroke="none" stroke-width="2"/>
+<rect x="1648" y="839" width="2" height="17" rx="1" fill="#FFC529" stroke="none" stroke-width="2"/>
+<rect x="1666" y="826" width="200" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="1649" cy="864" r="8" fill="#FFFFFF" stroke="#FFC529" stroke-width="2"/>
+<rect x="1648" y="873" width="2" height="17" rx="1" fill="#C2C2C7" stroke="none" stroke-width="2"/>
+<rect x="1666" y="860" width="180" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="1649" cy="898" r="8" fill="#FFFFFF" stroke="#C2C2C7" stroke-width="2"/>
+<rect x="1666" y="894" width="160" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<rect x="1640" y="940" width="320" height="48" rx="14" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="1800.0" y="971" font-size="17" font-weight="700" fill="#1D1D1F" text-anchor="middle">🔖 Simpan ke Rencana Masak</text>
+<circle cx="2178" cy="308" r="18" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2178" y="314" font-size="18" font-weight="700" fill="#1D1D1F" text-anchor="middle">‹</text>
+<text x="2320" y="314" font-size="18" font-weight="700" fill="#1D1D1F" text-anchor="middle">Rencana Masak</text>
+<rect x="2160" y="342" width="320" height="70" rx="18" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<circle cx="2192" cy="377" r="18" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="2192" y="383" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">K</text>
+<text x="2220" y="370" font-size="11" font-weight="400" fill="#4B5563" text-anchor="start">Masuk sebagai</text>
+<text x="2220" y="390" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="start">siswa@email.com</text>
+<rect x="2388" y="360" width="84" height="34" rx="17" fill="#FFFFFF" stroke="#F2C2BE" stroke-width="2"/>
+<text x="2430" y="382" font-size="13" font-weight="700" fill="#C5221F" text-anchor="middle">Logout</text>
+<text x="2160" y="446" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="start">Tersimpan</text>
+<rect x="2160" y="460" width="320" height="88" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<rect x="2170" y="470" width="68" height="68" rx="12" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<rect x="2250" y="476" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="2250" y="496" width="60" height="16" rx="8" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<rect x="2250" y="520" width="150" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="2456" cy="486" r="13" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2456" y="491" font-size="12" font-weight="400" fill="#1D1D1F" text-anchor="middle">✎</text>
+<circle cx="2456" cy="522" r="13" fill="#FDECEA" stroke="none" stroke-width="2"/>
+<text x="2456" y="527" font-size="11" font-weight="400" fill="#C5221F" text-anchor="middle">🗑</text>
+<rect x="2160" y="560" width="320" height="88" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<rect x="2170" y="570" width="68" height="68" rx="12" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<rect x="2250" y="576" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="2250" y="596" width="60" height="16" rx="8" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<rect x="2250" y="620" width="150" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="2456" cy="586" r="13" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2456" y="591" font-size="12" font-weight="400" fill="#1D1D1F" text-anchor="middle">✎</text>
+<circle cx="2456" cy="622" r="13" fill="#FDECEA" stroke="none" stroke-width="2"/>
+<text x="2456" y="627" font-size="11" font-weight="400" fill="#C5221F" text-anchor="middle">🗑</text>
+<rect x="2160" y="660" width="320" height="88" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<rect x="2170" y="670" width="68" height="68" rx="12" fill="#E5E7EB" stroke="none" stroke-width="2"/>
+<rect x="2250" y="676" width="120" height="10" rx="5" fill="#9CA3AF" stroke="none" stroke-width="2"/>
+<rect x="2250" y="696" width="60" height="16" rx="8" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<rect x="2250" y="720" width="150" height="8" rx="4" fill="#D1D5DB" stroke="none" stroke-width="2"/>
+<circle cx="2456" cy="686" r="13" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2456" y="691" font-size="12" font-weight="400" fill="#1D1D1F" text-anchor="middle">✎</text>
+<circle cx="2456" cy="722" r="13" fill="#FDECEA" stroke="none" stroke-width="2"/>
+<text x="2456" y="727" font-size="11" font-weight="400" fill="#C5221F" text-anchor="middle">🗑</text>
+<rect x="2170" y="780" width="300" height="190" rx="22" fill="#FFFFFF" stroke="#FFC529" stroke-width="2"/>
+<circle cx="2320" cy="812" r="18" fill="#FFF4D1" stroke="none" stroke-width="2"/>
+<text x="2320" y="850" font-size="15" font-weight="700" fill="#1D1D1F" text-anchor="middle">Dialog: Simpan catatan</text>
+<rect x="2190" y="864" width="260" height="44" rx="10" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2204" y="892" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">Catatan pribadi...</text>
+<rect x="2190" y="920" width="120" height="36" rx="10" fill="#F3F4F6" stroke="none" stroke-width="2"/>
+<text x="2250" y="944" font-size="13" font-weight="700" fill="#1D1D1F" text-anchor="middle">Batal</text>
+<rect x="2330" y="920" width="120" height="36" rx="10" fill="#FFC529" stroke="none" stroke-width="2"/>
+<text x="2390" y="944" font-size="13" font-weight="700" fill="#1D1D1F" text-anchor="middle">Simpan</text>
+<rect x="60" y="250" width="360" height="760" rx="28" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="580" y="250" width="360" height="760" rx="28" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="1100" y="250" width="360" height="760" rx="28" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="1620" y="250" width="360" height="760" rx="28" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+<rect x="2140" y="250" width="360" height="760" rx="28" fill="none" stroke="#1D1D1F" stroke-width="2"/>
+<path d="M420 550 L580 550" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="500.0" y="538" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Daftar Sekarang</text>
+<path d="M580 620 L420 620" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="500.0" y="650" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Sudah punya akun</text>
+<path d="M940 720 L1100 720" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="1020.0" y="688" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Login / Daftar</text>
+<text x="1020.0" y="708" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">berhasil</text>
+<path d="M1460 630 L1620 630" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="1540.0" y="572" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Klik kartu resep</text>
+<text x="1540.0" y="592" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">toNamed(DETAIL,</text>
+<text x="1540.0" y="612" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">arguments: meal)</text>
+<path d="M1980 964 L2140 964" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="2060.0" y="930" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Simpan</text>
+<text x="2060.0" y="950" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">(sudah login)</text>
+<path d="M1380 288 C 1380 130, 2320 130, 2320 250" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="1820.0" y="150" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Ikon 🔖 di header → Rencana Masak (rute terproteksi AuthMiddleware)</text>
+<path d="M1800 1010 C 1800 1180, 240 1180, 240 1010" fill="none" stroke="#B8860B" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ar)"/>
+<text x="1020.0" y="1190" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">AuthMiddleware: belum login saat Simpan / buka Rencana Masak → dicegat ke Login, lalu kembali ke rute tujuan</text>
+<path d="M2410 1010 C 2410 1090, 1360 1090, 1360 1010" fill="none" stroke="#B8860B" stroke-width="3"  marker-end="url(#ar)"/>
+<text x="2020.0" y="1115" font-size="15" font-weight="600" fill="#7A5A00" text-anchor="middle">Logout (dialog konfirmasi) → kembali ke Home sebagai tamu</text>
 </svg>
