@@ -19,7 +19,6 @@ class LoginView extends GetView<LoginController> {
       subtitle: 'Simpan resep favorit dan rencana masakmu.',
       child: Form(
         key: controller.formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: AutofillGroup(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
