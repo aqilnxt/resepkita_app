@@ -18,7 +18,6 @@ class RegisterView extends GetView<RegisterController> {
       subtitle: 'Mulai susun rencana masakmu sendiri.',
       child: Form(
         key: controller.formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
