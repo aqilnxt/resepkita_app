@@ -12,6 +12,8 @@ Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
 
 ## Tampilan
 
+**[▶ Tonton video demo (2 menit)](https://github.com/aqilnxt/resepkita_app/releases/download/v1.3.1/resepkita-demo.mp4)**: cari & filter resep, AuthMiddleware, simpan ke Rencana Masak, Daftar Belanja, mode offline, dan tema gelap/terang.
+
 | Home | Detail | Langkah memasak |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/home.jpg" width="240" alt="Home: pencarian, chip kategori, dan grid resep"> | <img src="docs/screenshots/detail.jpg" width="240" alt="Detail resep: info, tombol YouTube, dan checklist bahan"> | <img src="docs/screenshots/langkah.jpg" width="240" alt="Langkah memasak bernomor yang bisa dicentang"> |
@@ -112,7 +114,7 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
 | `fix/langkah-simbol` | Buang baris simbol (misal ▢) dari langkah memasak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
-| `docs/readme-showcase`, `docs/readme-daftar-belanja` | Tambahkan screenshot dan link unduh APK di README |
+| `docs/readme-showcase`, `docs/readme-daftar-belanja`, `docs/readme-video` | Tambahkan screenshot, video demo, dan link unduh APK di README |
 | `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0`, `chore/release-v1.3.1` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
