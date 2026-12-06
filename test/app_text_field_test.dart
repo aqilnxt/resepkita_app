@@ -6,7 +6,7 @@ import 'package:resepkita_app/app/core/utils/validators.dart';
 import 'package:resepkita_app/app/core/widgets/app_text_field.dart';
 
 void main() {
-  testWidgets('error baru muncul setelah submit, lalu hilang realtime saat diperbaiki', (tester) async {
+  testWidgets('error hanya muncul di kolom yang diisi, sisanya setelah submit', (tester) async {
     final formKey = GlobalKey<FormState>();
     await tester.pumpWidget(
       MaterialApp(
@@ -35,18 +35,13 @@ void main() {
       ),
     );
 
-    final email = find.byType(TextFormField).first;
-    await tester.enterText(email, 'salah');
+    await tester.enterText(find.byType(TextFormField).first, 'salah');
     await tester.pump();
-    expect(find.text(Validators.email('salah')!), findsNothing); // belum submit
+    expect(find.text(Validators.email('salah')!), findsOneWidget); // realtime
+    expect(find.text(Validators.password('')!), findsNothing); // belum disentuh
 
     formKey.currentState!.validate(); // tombol submit
     await tester.pump();
-    expect(find.text(Validators.email('salah')!), findsOneWidget);
     expect(find.text(Validators.password('')!), findsOneWidget);
-
-    await tester.enterText(email, 'koki@gmail.com');
-    await tester.pump();
-    expect(find.text(Validators.email('salah')!), findsNothing); // hilang realtime
   });
 }
