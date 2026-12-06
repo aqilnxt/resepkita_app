@@ -1,12 +1,22 @@
 # ResepKita
 
+[![Flutter CI](https://github.com/aqilnxt/resepkita_app/actions/workflows/flutter.yml/badge.svg)](https://github.com/aqilnxt/resepkita_app/actions/workflows/flutter.yml)
+
 Aplikasi katalog resep masakan dunia. Kamu bisa mencari resep, menyaringnya per kategori, membaca bahan dan langkah memasak, lalu menyimpannya ke **Rencana Masak** di akunmu beserta catatan pribadi.
 
 Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
 
 ## Unduh
 
-APK rilis (`app-arm64-v8a-release.apk`) ada di tab [Releases](https://github.com/aqilnxt/resepkita_app/releases/latest).
+**[⬇ Unduh APK (arm64-v8a)](https://github.com/aqilnxt/resepkita_app/releases/latest/download/app-arm64-v8a-release.apk)**, cocok untuk hampir semua HP Android. Versi lain ada di tab [Releases](https://github.com/aqilnxt/resepkita_app/releases/latest).
+
+## Tampilan
+
+| Home | Detail | Langkah memasak |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.jpg" width="240" alt="Home: pencarian, chip kategori, dan grid resep"> | <img src="docs/screenshots/detail.jpg" width="240" alt="Detail resep: info, tombol YouTube, dan checklist bahan"> | <img src="docs/screenshots/langkah.jpg" width="240" alt="Langkah memasak bernomor yang bisa dicentang"> |
+| **Login** | **Mode gelap** | **Mode offline (Hive)** |
+| <img src="docs/screenshots/login.jpg" width="240" alt="Halaman Login"> | <img src="docs/screenshots/home-gelap.jpg" width="240" alt="Home dalam mode gelap"> | <img src="docs/screenshots/offline.jpg" width="240" alt="Home saat mode pesawat dengan banner offline"> |
 
 ## Fitur
 
@@ -51,8 +61,8 @@ lib/
     │   ├── network/          # DioClient, ErrorHandler, Result
     │   ├── services/         # AuthService, ThemeService
     │   ├── theme/            # AppColors, AppTheme
-    │   ├── utils/            # Validators, snackbar
-    │   └── widgets/          # AuthHeader, LoadingButton
+    │   ├── utils/            # Validators, snackbar, navigasi
+    │   └── widgets/          # AppButton, chip, input, dialog, StateMessage, OfflineBanner
     ├── data/
     │   ├── local/            # MealLocalDataSource (Hive CE)
     │   ├── models/           # MealModel (+ .g.dart), SavedRecipeModel
@@ -94,6 +104,8 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `fix/login-snackbar` | Tampilkan snackbar error saat login gagal |
 | `docs/wireframe-update` | Perbarui wireframe agar sesuai desain akhir |
 | `docs/readme-alur-git` | Jelaskan branch tambahan di README |
+| `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
+| `docs/readme-showcase` | Tambahkan screenshot dan link unduh APK di README |
 | `chore/release-v1.1.0`, `chore/release-v1.2.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
@@ -109,7 +121,7 @@ Build APK rilis:
 flutter build apk --split-per-abi
 ```
 
-Tes otomatis (validasi form, parsing JSON, filter, dan mode offline):
+Tes otomatis (validasi form, parsing JSON, filter, dan mode offline). Tes ini juga dijalankan GitHub Actions di setiap push ke `main`:
 
 ```bash
 flutter test
