@@ -110,12 +110,12 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `docs/wireframe-update` | Perbarui wireframe agar sesuai desain akhir |
 | `docs/readme-alur-git` | Jelaskan branch tambahan di README |
 | `feat/dialog-close` | Tombol tutup (X) di dialog login gagal |
-| `fix/validasi-per-kolom`, `fix/validasi-setelah-submit` | Pesan error form baru muncul setelah tombol ditekan |
+| `fix/validasi-per-kolom`, `fix/validasi-setelah-submit`, `fix/validasi-realtime` | Validasi realtime per kolom: kolom yang belum diisi tidak langsung error (sempat dicoba error setelah submit, lalu dikembalikan sesuai rubrik) |
 | `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
 | `fix/langkah-simbol` | Buang baris simbol (misal ▢) dari langkah memasak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
 | `docs/readme-showcase`, `docs/readme-daftar-belanja`, `docs/readme-video` | Tambahkan screenshot, video demo, dan link unduh APK di README |
-| `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0`, `chore/release-v1.3.1` | Naikkan versi aplikasi untuk APK rilis berikutnya |
+| `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0`, `chore/release-v1.3.1`, `chore/release-v1.3.2` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
 
