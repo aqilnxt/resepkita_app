@@ -17,6 +17,8 @@ Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
 | <img src="docs/screenshots/home.jpg" width="240" alt="Home: pencarian, chip kategori, dan grid resep"> | <img src="docs/screenshots/detail.jpg" width="240" alt="Detail resep: info, tombol YouTube, dan checklist bahan"> | <img src="docs/screenshots/langkah.jpg" width="240" alt="Langkah memasak bernomor yang bisa dicentang"> |
 | **Login** | **Mode gelap** | **Mode offline (Hive)** |
 | <img src="docs/screenshots/login.jpg" width="240" alt="Halaman Login"> | <img src="docs/screenshots/home-gelap.jpg" width="240" alt="Home dalam mode gelap"> | <img src="docs/screenshots/offline.jpg" width="240" alt="Home saat mode pesawat dengan banner offline"> |
+| **Daftar Belanja** | | |
+| <img src="docs/screenshots/daftar-belanja.jpg" width="240" alt="Daftar Belanja: bahan dari dua resep digabung, tiga sudah dicentang"> | | |
 
 ## Fitur
 
@@ -109,7 +111,7 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `fix/validasi-per-kolom`, `fix/validasi-setelah-submit` | Pesan error form baru muncul setelah tombol ditekan |
 | `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
-| `docs/readme-showcase` | Tambahkan screenshot dan link unduh APK di README |
+| `docs/readme-showcase`, `docs/readme-daftar-belanja` | Tambahkan screenshot dan link unduh APK di README |
 | `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
