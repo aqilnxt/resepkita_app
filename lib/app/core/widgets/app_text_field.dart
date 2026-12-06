@@ -48,9 +48,9 @@ class AppTextField extends StatelessWidget {
         TextFormField(
           controller: controller,
           validator: validator,
-          // Per kolom, bukan per Form: hanya kolom yang sedang diisi yang divalidasi realtime,
-          // kolom lain baru menampilkan error setelah tombol submit ditekan.
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+          // Error baru tampil setelah tombol submit ditekan; setelah itu kolom yang error
+          // divalidasi ulang secara realtime sehingga pesannya hilang begitu isinya benar.
+          autovalidateMode: AutovalidateMode.onUserInteractionIfError,
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
