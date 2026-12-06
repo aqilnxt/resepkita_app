@@ -45,4 +45,13 @@ void main() {
     );
     expect(paragraph.steps, ['Rebus air.', 'Masukkan mie.', 'Sajikan.']);
   });
+
+  test('baris berisi simbol saja (misal "▢") tidak dianggap langkah', () {
+    const meal = MealModel(
+      id: '3',
+      name: 'Æbleskiver',
+      instructions: 'Kocok tepung.\r\n▢\r\nMasukkan telur.\r\n▢\r\nGoreng.',
+    );
+    expect(meal.steps, ['Kocok tepung.', 'Masukkan telur.', 'Goreng.']);
+  });
 }
