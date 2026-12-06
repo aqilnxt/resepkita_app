@@ -110,7 +110,7 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
 | `docs/readme-showcase` | Tambahkan screenshot dan link unduh APK di README |
-| `chore/release-v1.1.0`, `chore/release-v1.2.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
+| `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
 
