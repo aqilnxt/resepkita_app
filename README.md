@@ -26,11 +26,12 @@ Proyek Akhir Mandiri Bootcamp Flutter SMK Sanbercode.
 | Home | Data nyata dari TheMealDB lewat `DioClient → RemoteDataSource → Repository`. Ada shimmer saat memuat, pesan error dengan tombol **Coba Lagi**, pencarian dengan debounce 500 ms, dan pesan saat hasil kosong. |
 | Detail | Dibuka dengan `Get.toNamed(Routes.DETAIL, arguments: meal)`. Menampilkan gambar besar, kategori, asal masakan, bahan, dan langkah memasak. Tombol **Simpan ke Rencana Masak** dijaga `AuthMiddleware`. |
 | Rencana Masak | Cloud Firestore disaring per `uid`: simpan resep beserta catatan (Create), daftar real-time (Read), ubah catatan (Update), dan hapus (Delete). Ada email akun dan tombol **Logout**. |
+| Daftar Belanja | Bahan dari semua resep di Rencana Masak digabung jadi satu checklist (bahan yang sama jadi satu baris, lengkap dengan takaran per resep). Centang tersimpan di HP lewat SharedPreferences. Dijaga `AuthMiddleware`. |
 
 Tambahan:
 
 - **Lupa sandi:** kirim link reset kata sandi lewat Firebase dari halaman Login.
-- **Login gagal:** ada pilihan langsung daftar dengan email yang sama.
+- **Login gagal:** ada pilihan langsung daftar dengan email yang sama, atau tutup dialog lewat tombol X.
 - **Detail:** bahan dan langkah memasak bisa dicentang, ada tombol video YouTube, dan catatan tersimpan tampil di Detail.
 
 ### Fitur bonus
@@ -68,7 +69,7 @@ lib/
     │   ├── models/           # MealModel (+ .g.dart), SavedRecipeModel
     │   ├── remote/           # MealRemoteDataSource (TheMealDB)
     │   └── repository/       # MealRepository, SavedRecipeRepository (Firestore)
-    ├── modules/              # home, detail, login, register, saved
+    ├── modules/              # home, detail, login, register, saved, shopping
     │                         # (masing-masing: bindings, controllers, views)
     └── routes/               # AppPages, Routes
 ```
@@ -104,6 +105,9 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `fix/login-snackbar` | Tampilkan snackbar error saat login gagal |
 | `docs/wireframe-update` | Perbarui wireframe agar sesuai desain akhir |
 | `docs/readme-alur-git` | Jelaskan branch tambahan di README |
+| `feat/dialog-close` | Tombol tutup (X) di dialog login gagal |
+| `fix/validasi-per-kolom`, `fix/validasi-setelah-submit` | Pesan error form baru muncul setelah tombol ditekan |
+| `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
 | `docs/readme-showcase` | Tambahkan screenshot dan link unduh APK di README |
 | `chore/release-v1.1.0`, `chore/release-v1.2.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
@@ -121,7 +125,7 @@ Build APK rilis:
 flutter build apk --split-per-abi
 ```
 
-Tes otomatis (validasi form, parsing JSON, filter, dan mode offline). Tes ini juga dijalankan GitHub Actions di setiap push ke `main`:
+Tes otomatis (validasi form, dialog, parsing JSON, filter, mode offline, dan penggabungan Daftar Belanja). Tes ini juga dijalankan GitHub Actions di setiap push ke `main`:
 
 ```bash
 flutter test

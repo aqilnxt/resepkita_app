@@ -24,6 +24,10 @@ class MealModel {
   @HiveField(7)
   final String youtubeUrl;
 
+  /// Nama bahan tanpa takaran, sejajar dengan [ingredients]. Dipakai Daftar Belanja
+  /// untuk menggabungkan bahan yang sama; sengaja tidak disimpan di Hive.
+  final List<String> ingredientNames;
+
   const MealModel({
     required this.id,
     required this.name,
@@ -33,6 +37,7 @@ class MealModel {
     this.instructions = '',
     this.ingredients = const [],
     this.youtubeUrl = '',
+    this.ingredientNames = const [],
   });
 
   /// true jika data berasal dari filter.php yang belum memuat bahan & langkah.
@@ -64,11 +69,13 @@ class MealModel {
     String read(String key) => (json[key] as String?)?.trim() ?? '';
 
     final ingredients = <String>[];
+    final names = <String>[];
     for (var i = 1; i <= 20; i++) {
       final ingredient = read('strIngredient$i');
       if (ingredient.isEmpty) continue;
       final measure = read('strMeasure$i');
       ingredients.add(measure.isEmpty ? ingredient : '$measure $ingredient');
+      names.add(ingredient);
     }
 
     return MealModel(
@@ -80,6 +87,7 @@ class MealModel {
       instructions: read('strInstructions'),
       ingredients: ingredients,
       youtubeUrl: read('strYoutube'),
+      ingredientNames: names,
     );
   }
 }

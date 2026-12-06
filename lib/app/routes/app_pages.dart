@@ -13,6 +13,8 @@ import '../modules/register/bindings/register_binding.dart';
 import '../modules/register/views/register_view.dart';
 import '../modules/saved/bindings/saved_binding.dart';
 import '../modules/saved/views/saved_view.dart';
+import '../modules/shopping/bindings/shopping_binding.dart';
+import '../modules/shopping/views/shopping_view.dart';
 
 part 'app_routes.dart';
 
@@ -30,6 +32,12 @@ class AppPages {
       name: _Paths.SAVED,
       page: () => const SavedView(),
       binding: SavedBinding(),
+      middlewares: [AuthMiddleware()],
+    ),
+    GetPage(
+      name: _Paths.SHOPPING,
+      page: () => const ShoppingView(),
+      binding: ShoppingBinding(),
       middlewares: [AuthMiddleware()],
     ),
   ];

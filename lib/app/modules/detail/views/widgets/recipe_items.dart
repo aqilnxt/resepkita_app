@@ -9,9 +9,11 @@ class IngredientTile extends StatelessWidget {
     required this.label,
     required this.checked,
     required this.onTap,
+    this.subtitle,
   });
 
   final String label;
+  final String? subtitle;
   final bool checked;
   final VoidCallback onTap;
 
@@ -30,12 +32,25 @@ class IngredientTile extends StatelessWidget {
               _Marker(checked: checked, size: 24),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: checked ? t.textMuted : t.textPrimary,
-                    decoration: checked ? TextDecoration.lineThrough : null,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: checked ? t.textMuted : t.textPrimary,
+                        decoration: checked ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: 12,
+                          color: t.textMuted,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
