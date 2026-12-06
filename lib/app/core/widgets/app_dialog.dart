@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../theme/app_colors.dart';
 import 'app_button.dart';
+import 'app_icon_button.dart';
 import 'app_text_field.dart';
 
 /// Component "Dialog": ikon dalam lingkaran, judul, pesan, dua tombol.
@@ -137,39 +138,57 @@ class _AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final text = Theme.of(context).textTheme;
+    final body = SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 60,
+            height: 60,
+            decoration: BoxDecoration(
+              color: danger ? t.errorSoft : t.primarySoft,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 30, color: danger ? t.error : t.textPrimary),
+          ),
+          const SizedBox(height: 16),
+          Text(title, style: text.titleLarge, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: text.bodyMedium?.copyWith(color: t.textMuted, fontSize: 14),
+          ),
+          if (content != null) ...[const SizedBox(height: 16), content!],
+          const SizedBox(height: 20),
+          stacked ? Column(children: actions) : Row(children: actions),
+        ],
+      ),
+    );
     return Dialog(
       backgroundColor: t.background,
       surfaceTintColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                color: danger ? t.errorSoft : t.primarySoft,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 30, color: danger ? t.error : t.textPrimary),
-            ),
-            const SizedBox(height: 16),
-            Text(title, style: text.titleLarge, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: text.bodyMedium?.copyWith(color: t.textMuted, fontSize: 14),
-            ),
-            if (content != null) ...[const SizedBox(height: 16), content!],
-            const SizedBox(height: 20),
-            stacked ? Column(children: actions) : Row(children: actions),
-          ],
-        ),
-      ),
+      // Dialog bertumpuk tidak punya tombol "Batal", jadi beri jalan keluar yang jelas
+      child: stacked
+          ? Stack(
+              children: [
+                body,
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: AppIconButton(
+                    icon: Icons.close_rounded,
+                    tooltip: 'Tutup',
+                    size: 36,
+                    onPressed: () => Get.back(result: false),
+                  ),
+                ),
+              ],
+            )
+          : body,
     );
   }
 }
