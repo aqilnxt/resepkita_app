@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:resepkita_app/app/core/theme/app_colors.dart';
+import 'package:resepkita_app/app/core/widgets/app_button.dart';
 import 'package:resepkita_app/app/core/widgets/app_icon_button.dart';
 import 'package:resepkita_app/app/core/widgets/state_message.dart';
 import 'package:resepkita_app/app/data/models/saved_recipe_model.dart';
@@ -128,6 +129,13 @@ class SavedView extends GetView<SavedController> {
           ],
         ),
         const SizedBox(height: 14),
+        AppButton(
+          label: 'Lihat Daftar Belanja',
+          icon: Icons.shopping_basket_outlined,
+          variant: AppButtonVariant.outline,
+          onPressed: controller.openShopping,
+        ),
+        const SizedBox(height: 16),
         for (final item in controller.items)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),

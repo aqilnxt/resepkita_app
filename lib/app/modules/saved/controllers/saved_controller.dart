@@ -129,6 +129,8 @@ class SavedController extends GetxController {
 
   void openDetail(SavedRecipeModel item) => Get.toNamed(Routes.DETAIL, arguments: item.toMeal());
 
+  void openShopping() => Get.toNamed(Routes.SHOPPING);
+
   void openHome() => backToHome();
 
   @override
