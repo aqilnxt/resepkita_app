@@ -47,10 +47,12 @@ class MealModel {
   /// kadang satu paragraf panjang, jadi keduanya dirapikan di sini.
   List<String> get steps {
     final marker = RegExp(r'^(step\s*)?\d+[.):]?$', caseSensitive: false);
+    // Beberapa resep menyisipkan baris simbol saja (misal "▢") di antara langkah
+    final hasText = RegExp(r'[\p{L}\p{N}]', unicode: true);
     var parts = instructions
         .split(RegExp(r'[\r\n]+'))
         .map((line) => line.trim())
-        .where((line) => line.isNotEmpty && !marker.hasMatch(line))
+        .where((line) => hasText.hasMatch(line) && !marker.hasMatch(line))
         .toList();
     if (parts.length <= 1 && instructions.isNotEmpty) {
       parts = instructions
