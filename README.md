@@ -110,9 +110,10 @@ Setelah 7 tahap wajib selesai, penyempurnaan juga dikerjakan dengan alur yang sa
 | `feat/dialog-close` | Tombol tutup (X) di dialog login gagal |
 | `fix/validasi-per-kolom`, `fix/validasi-setelah-submit` | Pesan error form baru muncul setelah tombol ditekan |
 | `feat/daftar-belanja` | Halaman Daftar Belanja dari bahan resep di Rencana Masak |
+| `fix/langkah-simbol` | Buang baris simbol (misal ▢) dari langkah memasak |
 | `ci/github-actions` | Jalankan `flutter analyze` dan `flutter test` otomatis di setiap push |
 | `docs/readme-showcase`, `docs/readme-daftar-belanja` | Tambahkan screenshot dan link unduh APK di README |
-| `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0` | Naikkan versi aplikasi untuk APK rilis berikutnya |
+| `chore/release-v1.1.0`, `chore/release-v1.2.0`, `chore/release-v1.3.0`, `chore/release-v1.3.1` | Naikkan versi aplikasi untuk APK rilis berikutnya |
 
 ## Menjalankan
 
